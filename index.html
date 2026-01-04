@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VidStream Pro - Premium OTT Platform</title>
+    <!-- Using FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <!-- Loading Overlay -->
+    <div id="loader" class="loader-container">
+        <div class="spinner"></div>
+        <div class="loader-text">VidStream</div>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar" id="sidebar">
+            <div class="logo-container">
+                <i class="fa-solid fa-play logo-icon"></i>
+                <span class="logo-text">VidStream</span>
+            </div>
+            
+            <div class="nav-section">
+                <h3>MENU</h3>
+                <ul class="nav-links">
+                    <li class="active" onclick="app.navigate('home')">
+                        <i class="fa-solid fa-house"></i> <span>Home</span>
+                    </li>
+                    <li onclick="app.navigate('trending')">
+                        <i class="fa-solid fa-fire"></i> <span>Trending</span>
+                    </li>
+                    <li onclick="app.navigate('movies')">
+                        <i class="fa-solid fa-film"></i> <span>Movies</span>
+                    </li>
+                    <li onclick="app.navigate('upload')" class="upload-btn-nav">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> <span>Upload</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="nav-section">
+                <h3>LIBRARY</h3>
+                <ul class="nav-links">
+                    <li><i class="fa-solid fa-clock-rotate-left"></i> <span>History</span></li>
+                    <li><i class="fa-solid fa-heart"></i> <span>Favorites</span></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="search-container">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchInput" placeholder="Search for movies, shows...">
+                </div>
+                <div class="user-actions">
+                    <button class="icon-btn"><i class="fa-solid fa-bell"></i></button>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=e50914&color=fff" alt="User">
+                    </div>
+                </div>
+            </header>
+
+            <!-- VIEW: HOME -->
+            <div id="homeView" class="view-section active">
+                <!-- Hero Banner (Featured Movie) -->
+                <div class="hero-section">
+                    <div class="hero-bg"></div>
+                    <div class="hero-content">
+                        <span class="badge">NEW RELEASE</span>
+                        <h1 class="hero-title">Cyber Chronicles</h1>
+                        <p class="hero-desc">In a dystopian future, a lone hacker discovers a conspiracy that threatens to rewrite reality itself.</p>
+                        <div class="hero-buttons">
+                            <button class="btn btn-primary"><i class="fa-solid fa-play"></i> Play Now</button>
+                            <button class="btn btn-secondary"><i class="fa-solid fa-circle-info"></i> More Info</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video Categories -->
+                <div class="category-row">
+                    <h2 class="row-title">Recently Added</h2>
+                    <div class="video-grid" id="videoGrid">
+                        <!-- Videos will be injected here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: PLAYER -->
+            <div id="playerView" class="view-section hidden">
+                <div class="player-container">
+                    <button class="back-btn" onclick="app.closePlayer()">
+                        <i class="fa-solid fa-arrow-left"></i> Back to Browse
+                    </button>
+                    
+                    <div class="video-wrapper" id="videoWrapper">
+                        <!-- Player will be injected here (Iframe or Video Tag) -->
+                    </div>
+
+                    <div class="video-details">
+                        <h1 id="pTitle">Video Title</h1>
+                        <div class="meta-tags">
+                            <span class="quality-tag">HD</span>
+                            <span id="pDate">2024</span>
+                        </div>
+                        <p id="pDesc">Description goes here...</p>
+                        <div class="action-buttons">
+                            <button class="action-btn"><i class="fa-regular fa-thumbs-up"></i> Like</button>
+                            <button class="action-btn"><i class="fa-solid fa-share-nodes"></i> Share</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: UPLOAD -->
+            <div id="uploadView" class="view-section hidden">
+                <div class="upload-container">
+                    <h2>Upload New Content</h2>
+                    <form id="uploadForm">
+                        <div class="form-group">
+                            <label>Video Title</label>
+                            <input type="text" id="uTitle" placeholder="Enter movie title" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="uDesc" placeholder="What is this video about?" rows="4"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Video Link (Google Drive / Direct MP4)</label>
+                            <div class="input-with-icon">
+                                <i class="fa-brands fa-google-drive"></i>
+                                <input type="url" id="uLink" placeholder="https://drive.google.com/file/d/..." required>
+                            </div>
+                            <small class="hint">For Google Drive, make sure link access is set to "Anyone with the link".</small>
+                        </div>
+                        <button type="submit" class="btn btn-primary full-width">Publish Video</button>
+                    </form>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/video.js"></script>
+    <script src="assets/js/upload.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
